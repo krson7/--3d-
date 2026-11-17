@@ -12,6 +12,8 @@
 
 # testing
 /coverage
+/.qa/
+/.reference-cache/
 
 # next.js
 /.next/

@@ -1,26 +1,80 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f5f7fa;
+  --foreground: #20262c;
+  --font-sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 }
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-sans);
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+body { background: var(--background); color: var(--foreground); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+.museum-experience { position: relative; width: 100%; height: 100svh; overflow: hidden; isolation: isolate; background: #eef2f6; }
+.scene-container { position: absolute; inset: 0; }
+.museum-canvas { pointer-events: none !important; touch-action: none; }
+.exhibition-signature { position: absolute; top: 35px; left: 40px; display: flex; align-items: center; gap: 12px; color: #424b55; font-size: 8px; letter-spacing: 2.4px; pointer-events: none; opacity: .65; }
+.exhibition-signature > span { font-size: 11px; font-weight: 600; letter-spacing: 2px; }
+.exhibition-signature > i { width: 1px; height: 12px; background: #8f99a2; }
+.intro-scrim { position: absolute; inset: 0; background: linear-gradient(90deg, #f6f8fbb3, #f6f8fb21 34%, transparent 60%); opacity: 0; transition: opacity 1.6s; pointer-events: none; }
+.intro-scrim.is-visible { opacity: 1; }
+.exhibition-intro { position: absolute; left: 6.5%; top: 50%; transform: translateY(-43%); opacity: 0; transition: opacity 1.4s, transform 1.8s; pointer-events: none; }
+.exhibition-intro.is-visible { opacity: 1; transform: translateY(-50%); }
+.eyebrow { display: flex; align-items: center; gap: 12px; font-size: 9px; letter-spacing: 2.2px; color: #657180; }
+.eyebrow > span { height: 1px; width: 23px; background: #8997a6; }
+.intro-kicker { font-size: 12px; color: #536170; margin: 29px 0 20px; letter-spacing: .6px; }
+.exhibition-intro h1 { font-size: clamp(54px, 5.2vw, 100px); font-weight: 350; line-height: 1.27; letter-spacing: -5px; color: #222d38; margin: 0; }
+.exhibition-intro h1 span { font-weight: 600; }
+.intro-english { font-size: 10px; letter-spacing: 4px; margin-top: 24px; color: #5e6c7b; }
+.intro-description { font-size: 12px; color: #64717d; line-height: 2; margin: 28px 0 0; }
+.closing-message { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; opacity: 0; background: #f5f8fc20; transition: opacity 1.5s; text-shadow: 0 2px 30px #ffffff; }
+.closing-message.is-visible { opacity: 1; }
+.closing-message > p { font-size: 9px; letter-spacing: 3.5px; color: #5c6e80; }
+.closing-message h2 { font-size: clamp(32px, 3.6vw, 66px); font-weight: 400; letter-spacing: -2px; line-height: 1.5; text-align: center; margin: 22px 0; color: #263443; }
+.closing-message > span { font-size: 11px; color: #667686; letter-spacing: 1px; }
+.artwork-overlay { position: absolute; left: 5%; bottom: 5.5%; pointer-events: none; opacity: 0; transform: translateY(10px); transition: opacity .7s, transform .9s; text-shadow: 0 1px 15px #ffffffbb; }
+.artwork-overlay.is-visible { opacity: 1; transform: none; }
+.artwork-caption { animation: caption-in .85s both; }
+.artwork-index { display: flex; align-items: center; gap: 10px; font-size: 9px; letter-spacing: 1px; color: #75818f; }
+.artwork-index > span:first-child { font-size: 11px; color: #364b60; }
+.artwork-index i { width: 18px; height: 1px; background: #8e9aa6; }
+.artwork-caption h2 { margin: 13px 0 10px; font-size: clamp(23px, 2.0vw, 35px); font-weight: 500; letter-spacing: -1.3px; }
+.artwork-caption > p { margin: 0; font-size: 12px; color: #536474; line-height: 1.8; }
+.loading-screen { position: absolute; inset: 0; background: #f6f8fb; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 23px; z-index: 2; }
+.loading-mark { font-family: Georgia, serif; font-size: 44px; font-weight: 400; color: #748598; }
+.loading-screen > p { font-size: 14px; letter-spacing: 2px; margin: 0; color: #4f6072; }
+.loading-screen > span:last-child { font-size: 7px; color: #8794a2; letter-spacing: 2px; }
+.loading-line { height: 1px; width: 95px; background: #d8dfe7; position: relative; overflow: hidden; }
+.loading-line:after { content: ""; position: absolute; width: 40%; height: 100%; background: #8394a5; animation: loading 1.7s infinite ease-in-out; }
+.webgl-fallback { position: absolute; inset: 0; display: grid; place-content: center; background: var(--background); padding: 40px; font-size: 14px; text-align: center; }
+@keyframes caption-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes loading { from { left: -40%; } to { left: 100%; } }
+@media (max-width: 700px) {
+  .exhibition-signature { top: 25px; left: 25px; font-size: 6px; letter-spacing: 1.5px; gap: 9px; }
+  .exhibition-signature > span { font-size: 9px; }
+  .exhibition-intro { left: 8%; }
+  .exhibition-intro h1 { font-size: 56px; letter-spacing: -3px; }
+  .eyebrow { font-size: 6px; letter-spacing: 1.3px; }
+  .intro-kicker { font-size: 10px; margin: 23px 0 17px; }
+  .intro-english { font-size: 8px; letter-spacing: 2px; margin-top: 20px; }
+  .intro-description { font-size: 10px; margin-top: 23px; }
+  .intro-scrim { background: linear-gradient(90deg, #f6f8fbc4, #f6f8fb26 70%, transparent); }
+  .artwork-overlay { left: 7%; right: 7%; bottom: 5%; }
+  .artwork-caption h2 { font-size: 24px; margin: 11px 0 8px; }
+  .artwork-caption > p { font-size: 10px; }
+  .artwork-index { font-size: 8px; }
+  .closing-message > p { font-size: 7px; letter-spacing: 2px; }
+  .closing-message > span { font-size: 9px; }
 }
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (max-height: 600px) and (min-width: 701px) {
+  .exhibition-intro h1 { font-size: 56px; }
+  .intro-kicker { margin: 19px 0 14px; }
+  .intro-description { margin-top: 20px; font-size: 10px; }
+  .artwork-caption h2 { font-size: 25px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *:before, *:after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }

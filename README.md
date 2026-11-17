@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+﻿# 이리북초등학교 디지털 전시관
 
-## Getting Started
+곡면 갤러리의 배치와 이동을 바탕으로 구성한 단일 전시관 홈입니다. 밝은 채광창 천장과 검정 바닥, 세이지·청록빛 전시벽으로 작품을 돋보이게 구성합니다.
 
-First, run the development server:
+- 천장은 밝은 아이보리와 반투명 채광창, 바닥은 미세한 무광 석재 결의 차콜, 전시벽은 차분한 세이지·청록 톤으로 구성합니다. 곡선 채광창은 맑은 하늘빛과 따뜻한 낮빛이 번지는 유리, 얇은 프레임으로 표현합니다.
+- 벽은 은은한 손미장·회벽 질감에 청록과 따뜻한 세이지의 부드러운 농담을 더했습니다. 반사광이 매우 천천히 변하며, 동작 줄이기 설정에서는 밝기를 고정합니다. 하단에는 따뜻한 석회석 마감과 얇은 샴페인색 테두리, 상단에는 아이보리 몰딩을 더했습니다.
+- 입장 시 약 4.2초 동안 복도의 작품들을 스쳐 지나가는 카메라 연출을 한 번 재생합니다. 자연스럽게 가속·감속하고 시야가 살짝 넓어졌다 돌아오며, 기존 자동 감상의 시작 위치로 정확히 연결됩니다. 동작 줄이기 설정이나 수동 조작 시에는 건너뜁니다.
+- 자동 감상은 복도 걷기 → 오른쪽 작품으로 시선 돌리기 → 약 6.5초 감상 → 복도로 시선 돌리기를 반복합니다. 전시 안내판은 건너뛰고 오른쪽 작품을 순서대로 감상하며, 걷기와 회전은 부드럽게 가감속합니다.
+- 스포트라이트는 감상 중인 오른쪽 작품 하나에만 약 0.95초 지연 후 서서히 켜집니다. 이동할 때는 꺼지며, 수동으로 둘러보는 동안에도 오른쪽의 가장 가까운 작품 하나만 선택합니다.
+- 드래그·스크롤로 둘러보면 자동 감상을 잠시 멈추고, 조작을 멈춘 뒤 다시 이어갑니다. 좁은 화면에서는 작품을 담도록 시야각을 넓힙니다.
+- 곡선 천장 레일과 가느다란 간접조명, 브론즈색 하단 몰딩, 벽의 미세한 회벽 결, 바닥의 석재 요철·줄눈을 더했습니다. 조명 기구는 선택된 작품의 렌즈만 밝아집니다.
+- 작품은 실제 두께가 있는 아이보리색 테두리와 접촉 그림자, 스포트라이트 그림자로 벽에서 살짝 떠 있는 느낌을 줍니다.
+- 작품 아래에는 작고 얇은 반투명 스모크 유리 명찰을 배치합니다. `홍길동`과 `1학년 1반`을 밝고 차분한 고딕과 가느다란 구분선으로 정돈하고, 유리 모서리에 은은한 빛을 더했습니다. 아르떼뮤지엄의 몰입형 전시 분위기를 갤러리에 맞게 해석한 디자인입니다.
+- 캡션은 1536×480 해상도의 공용 텍스처 한 장과 이방성 필터링을 사용해 정면·비스듬한 시야에서 모두 또렷하게 표현합니다.
+- 옐로우·블루·그린 구분, 컬러 띠와 별·낙서 장식은 제거했습니다.
+- 중앙 문구는 '이리북초등학교'와 '디지털 전시관' 두 줄입니다. 입장 후 약 5초간 표시한 뒤 부드럽게 숨기며, 실제 카메라가 어느 방향으로든 360도 회전할 때마다 다시 표시합니다. 자동 이동·스크롤·드래그 모두 같은 회전 위치를 기준으로 합니다.
+- 헤더, 푸터, 검색, 화면 전환, 오른쪽 화살표, 구독 팝업, 상세페이지 이동 링크를 노출하지 않습니다.
+- 그림은 전시관 안에서 가까이 감상할 수 있으며 상점·상세페이지로 이동하지 않습니다.
+- 전시관 외의 페이지 주소는 홈으로 돌아옵니다. 계정·검색·환율 조회는 외부 서버를 호출하지 않습니다.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 실행
+
+```powershell
+node scripts/cache-reference.mjs
+npm.cmd run build
+npm.cmd run start -- --port 3100
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+http://localhost:3100 에서 열립니다. 처음 공개 리소스를 받거나 미저장 리소스를 가져올 때에는 인터넷 연결이 필요합니다. 외부 CDN 작품 이미지는 원본 주소에서 불러옵니다.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 성능
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- 렌더링 DPR 상한은 1.75이며 MSAA를 켜서 텍스트·프레임·곡선의 가장자리를 부드럽게 표현합니다.
+- 벽·바닥·천장은 빛을 받는 표준 재질을 사용하고, 작품은 원래 색을 유지합니다.
+- 실제 스포트라이트는 하나만 재사용하며 활성화된 동안에만 1024×1024 그림자 맵을 갱신합니다. 조명 기구·작품 테두리는 기존 15개씩의 전시 슬롯을 재사용하며 후처리는 사용하지 않습니다.
+- 모든 학생 명함은 같은 고해상도 텍스처를 공유해 작품 수에 비례한 텍스처 메모리 증가를 막습니다.
+- 바닥의 가벼운 512×512 석재 결 텍스처 한 장만 최초 생성해 재사용하고 언마운트 때 정리합니다.
+- 벽의 회벽 결·손미장 텍스처도 각각 한 장만 만들어 공유하며, 언마운트 때 함께 정리합니다.
+- 단일 갤러리 모드로 고정하고 목록·상세 화면과 구독 팝업을 열지 않습니다.
+- 원본 공개 리소스는 `.reference-cache/`에 보존하고 로컬 응답에만 테마를 적용합니다.
 
-## Learn More
+## 구성
 
-To learn more about Next.js, take a look at the following resources:
+- `lib/schoolGalleryTheme.ts`: 흑백 팔레트, 무광 바닥, 학생 명함, 회전마다 나타나는 제목, 홈 전용 화면 처리
+- `lib/galleryLighting.ts`: 실제 스포트라이트, 조명에 반응하는 재질, 천장 레일·간접조명, 작품 테두리·접촉 그림자
+- `lib/galleryTour.ts`: 오른쪽 작품을 순서대로 감상하는 자동 카메라 이동·회전·정지, 수동 조작 후 복귀
+- `lib/referenceMirror.ts`: 공개 리소스 캐시, 홈 전용 경로 처리, 불필요한 API 요청 차단
+- `app/[[...path]]/route.ts`: 요청 처리
+- `next.config.ts`: 버전별 정적 리소스 경로 연결
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+테마 리소스 경로를 버전으로 구분하므로 이전 색상이 브라우저 캐시에 남아 새 색상을 가리지 않습니다.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 검증
 
-## Deploy on Vercel
+```powershell
+npx.cmd tsc --noEmit
+npm.cmd run lint
+npm.cmd run build
+node scripts/check-browser.mjs --mirror --school --home
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+브라우저 검사 결과와 스크린샷은 `.qa/`에 저장됩니다.
