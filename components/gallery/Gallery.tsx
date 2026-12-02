@@ -6,7 +6,7 @@ import { Environment, Lightformer } from "@react-three/drei";
 import Artworks from "./Artworks";
 import CameraTour, { type TourState } from "./CameraTour";
 import Room from "./Room";
-import { ARTWORKS, COUNT, EYE_Y, MUSEUM, SCHOOL, WALK_R, polar } from "./layout";
+import { ARTWORKS, EYE_Y, MUSEUM, SCHOOL, WALK_R, polar } from "./layout";
 
 /** Tells the page the scene has finished loading its pictures. */
 function Ready({ onReady }: { onReady: () => void }) {
@@ -60,7 +60,6 @@ export default function Gallery() {
       )}
 
       <aside className={`gallery-caption${caption.visible ? " is-visible" : ""}`} aria-live="polite" aria-hidden={!caption.visible}>
-        <span className="gallery-caption-number">{String(caption.index + 1).padStart(2, "0")} / {String(COUNT).padStart(2, "0")}</span>
         <strong>{art.title}</strong>
         <span>{art.className} · {art.student}</span>
       </aside>
