@@ -1,5 +1,5 @@
 ﻿// Original deterministic illustrations. Regenerate with node scripts/create-artworks.mjs.
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import sharp from "sharp";
 let seed = 26;
@@ -148,11 +148,10 @@ for(const [name,{draw,width,height}] of Object.entries(illustrations)){
  const sizedSvg = svg.replace('width="1000" height="760" viewBox="0 0 1000 760"', `width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"`)
    .replace('<path d="M17 18 L984 15 983 743 15 745Z"/>', `<rect x="12" y="12" width="${width-24}" height="${height-24}"/>`)
    .replaceAll('d="M0 0H1000V760H0Z"', `d="M0 0H${width}V${height}H0Z"`);
- writeFileSync(resolve(output,`${name}.svg`),sizedSvg,"utf8");
  // Bake grain and displacement once. The browser only decodes a small WebP;
  // SVG turbulence and filters are never evaluated during camera animation.
  await sharp(Buffer.from(sizedSvg)).resize({width:width>=height?1800:undefined,height:height>width?1800:undefined})
    .webp({quality:90,effort:4}).toFile(resolve(output,`${name}.webp`));
- console.log(`Created ${name}.svg + ${name}.webp`);
+ console.log(`Created ${name}.webp`);
 }
 
